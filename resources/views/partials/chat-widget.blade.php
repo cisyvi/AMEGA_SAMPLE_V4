@@ -33,7 +33,7 @@
             }, 1000);
         }
     }"
-    class="fixed bottom-6 left-6 z-50 font-body"
+    class="fixed bottom-6 right-6 z-50 font-body"
 >
     <!-- Live Chat Floating Trigger Button -->
     <button 
@@ -61,7 +61,7 @@
         x-transition:leave="transition ease-in duration-200 transform"
         x-transition:leave-start="opacity-100 translate-y-0 scale-100"
         x-transition:leave-end="opacity-0 translate-y-4 scale-95"
-        class="fixed bottom-24 left-6 z-50 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[500px]"
+        class="fixed bottom-24 right-6 z-50 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[500px]"
         @click.outside="chatOpen = false"
     >
         <!-- Header -->
