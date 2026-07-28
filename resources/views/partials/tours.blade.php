@@ -40,10 +40,14 @@
                         <p class="text-dark/50 text-sm leading-relaxed mb-4 line-clamp-2">{{ $desc }}</p>
                         <div class="flex items-center justify-between pt-4 border-t border-gray-100">
                             <span class="font-heading text-xl font-bold text-primary">{{ $price }}</span>
-                            <a href="#contact" class="inline-flex items-center px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-full hover:bg-primary-dark transition-all duration-300 shadow-md">
+                            <button 
+                                type="button" 
+                                @click="openBookingModal('{{ $title }}')" 
+                                class="inline-flex items-center px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-full hover:bg-primary-dark transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary/50"
+                            >
                                 Book Now
                                 <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>

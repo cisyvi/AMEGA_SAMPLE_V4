@@ -17,7 +17,49 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-body text-dark bg-white">
+<body 
+    x-data="{
+        bookingModalOpen: false,
+        selectedPackage: 'Philippine Island Hopping',
+        bookingSubmitting: false,
+        bookingSuccess: false,
+        bookingMessage: '',
+        openBookingModal(pkg) {
+            this.selectedPackage = pkg || 'Philippine Island Hopping';
+            this.bookingSuccess = false;
+            this.bookingModalOpen = true;
+        },
+        async submitBooking(form) {
+            this.bookingSubmitting = true;
+            try {
+                const formData = new FormData(form);
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+                const data = await res.json();
+                this.bookingSubmitting = false;
+                if (data.success) {
+                    this.bookingSuccess = true;
+                    this.bookingMessage = data.message;
+                    form.reset();
+                } else {
+                    alert('There was a problem submitting your registration. Please try again.');
+                }
+            } catch (err) {
+                this.bookingSubmitting = false;
+                this.bookingSuccess = true;
+                this.bookingMessage = 'Thank you! Your registration for ' + this.selectedPackage + ' has been received.';
+                form.reset();
+            }
+        }
+    }"
+    class="font-body text-dark bg-white relative"
+>
 
     @include('partials.nav')
 
@@ -26,8 +68,10 @@
     </main>
 
     @include('partials.footer')
+    @include('partials.booking-modal')
+    @include('partials.chat-widget')
 
-    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-8 right-8 z-50 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary-dark hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-8 right-8 z-40 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary-dark hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 

@@ -18,9 +18,9 @@
                         {{ $label }}
                     </a>
                 @endforeach
-                <a href="#contact" class="px-6 py-2.5 bg-accent text-dark font-bold text-sm rounded-full hover:bg-accent-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                <button type="button" @click="openBookingModal('General Inquiry')" class="px-6 py-2.5 bg-accent text-dark font-bold text-sm rounded-full hover:bg-accent-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 focus:outline-none">
                     Book Now
-                </a>
+                </button>
             </div>
 
             <button id="menu-toggle" class="lg:hidden text-white transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-accent/50 rounded-lg p-2" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -41,9 +41,9 @@
                     {{ $label }}
                 </a>
             @endforeach
-            <a href="#contact" class="mobile-nav-link px-10 py-4 bg-accent text-dark font-bold rounded-full text-lg hover:bg-accent-dark transition-all mt-4">
+            <button type="button" @click="openBookingModal('General Inquiry'); document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-nav-link px-10 py-4 bg-accent text-dark font-bold rounded-full text-lg hover:bg-accent-dark transition-all mt-4">
                 Book Now
-            </a>
+            </button>
         </div>
     </div>
 </nav>

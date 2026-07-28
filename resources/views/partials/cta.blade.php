@@ -20,10 +20,10 @@
                 Whether you dream of pristine beaches, majestic mountains, or vibrant cities — let us make it happen. Your perfect trip is just a click away.
             </p>
 
-            <a href="#contact" class="inline-flex items-center px-10 py-5 bg-accent text-dark font-bold rounded-full hover:bg-accent-dark transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 text-lg focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-transparent">
+            <button type="button" @click="openBookingModal('Dream Vacation')" class="inline-flex items-center px-10 py-5 bg-accent text-dark font-bold rounded-full hover:bg-accent-dark transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 text-lg focus:outline-none focus:ring-2 focus:ring-accent">
                 Book Your Dream Vacation
                 <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-            </a>
+            </button>
         </div>
     </div>
 </section>
